@@ -1,0 +1,423 @@
+{
+ "quiz": 11,
+ "title": "Spatial Frequency Domain Operations",
+ "cards": [
+  {
+   "given": [],
+   "opts": [
+    "frequency",
+    "amplitude",
+    "phase"
+   ],
+   "pics": [
+    "q11-sineA",
+    "q11-sineB",
+    "q11-sineC"
+   ],
+   "varies": "The order of the plots may change.",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 1,
+   "kind": "Matching",
+   "q": "State which signal property is being manipulated in the following 1D sinusoidal time-domain (TD) signals:",
+   "ans": "A: frequency. B: amplitude. C: phase.",
+   "method": [
+    "Each plot has three sine waves. Find the one thing that differs between them.",
+    "Different numbers of cycles in the same time means frequency. In plot A the waves complete 2, 3 and 4 cycles in one second.",
+    "Different heights means amplitude. In plot B the peaks reach 1, 0.5 and 0.25 and the waves cross zero together.",
+    "Same height and same number of cycles, but the waves start at different points and are slid sideways. That is phase. In plot C one wave starts at 0 going up, one at 1 and one at 0 going down."
+   ],
+   "trap": "Calling plot A phase because the waves look shifted. Count the cycles first. If the counts differ, the property is frequency."
+  },
+  {
+   "given": [],
+   "opts": [
+    "bar moves left or right",
+    "no effect",
+    "bar goes up or down"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 2,
+   "kind": "Matching",
+   "q": "Match the signal manipulations in the time domain (TD) to their effect on the spectrum in the frequency domain (FD), assuming that our signal is a single sinewave.",
+   "ans": "adjust frequency: bar moves left or right. adjust phase: no effect. adjust amplitude: bar goes up or down.",
+   "method": [
+    "A single sine wave gives one bar in the spectrum.",
+    "The position of the bar along the horizontal axis is the frequency. Changing frequency moves the bar left or right.",
+    "The height of the bar is the amplitude. Changing amplitude makes the bar taller or shorter.",
+    "The magnitude spectrum does not show phase. Changing phase leaves the bar where it is."
+   ],
+   "trap": "Saying a phase change moves the bar sideways. Sliding the wave along the time axis does not change how many cycles it has."
+  },
+  {
+   "given": [],
+   "opts": [
+    "phase",
+    "orientation",
+    "amplitude",
+    "frequency",
+    "perspicuity"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 3,
+   "kind": "Multiple answer",
+   "q": "Which image properties that are visible in the Spatial Domain (SD) feature in a Spatial Frequency Domain (SFD) spectrum?",
+   "ans": "Three options: orientation, amplitude, frequency.",
+   "method": [
+    "Think of what one pair of dots in a spectrum tells you.",
+    "Distance of the dots from the centre is frequency. Tick frequency.",
+    "Angle of the dots round the centre is orientation. Tick orientation.",
+    "Brightness of the dots is amplitude. Tick amplitude.",
+    "Phase is not in the magnitude spectrum, and perspicuity is not an image property. Leave both."
+   ],
+   "trap": "Ticking phase. A phase change slides the stripes sideways in the image, and the spectrum looks the same. A wrong tick costs marks even when the three right ones are ticked."
+  },
+  {
+   "given": [],
+   "opts": [
+    "Laplace Transfrom",
+    "Fourier Transform",
+    "Z Transform",
+    "Radon Transform",
+    "Mellin Transform"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 4,
+   "kind": "Multiple choice",
+   "q": "What is the name of the most common approach to convert an image from the Spatial Domain (SD) to the Spatial Frequency Domain (SFD)?",
+   "ans": "Fourier Transform",
+   "method": [
+    "The Fourier transform finds the set of sine waves that add up to the image.",
+    "The other four transforms exist but are not the standard route from an image to its spectrum."
+   ],
+   "trap": "Choosing Laplace because the Laplacian is an image filter. The Laplace transform is a different thing."
+  },
+  {
+   "given": [],
+   "opts": [
+    "orientation",
+    "phase",
+    "amplitude",
+    "frequency"
+   ],
+   "pics": [
+    "q11-videos"
+   ],
+   "varies": "The order of the videos may change.",
+   "check": "",
+   "example": null,
+   "gen": null,
+   "same": null,
+   "n": 5,
+   "kind": "Matching",
+   "q": "State which signal property is being manipulated in the following 2D sinusoidal signals:\n\nThe question shows four short videos of striped patterns, A to D.",
+   "ans": "A: orientation. B: phase. C: amplitude. D: frequency.",
+   "method": [
+    "Play each video and watch what the stripes do.",
+    "The stripes turn like a clock hand. That is orientation.",
+    "The stripes slide sideways and keep their width and angle. That is phase.",
+    "The stripes fade towards flat grey or grow stronger and stay where they are. That is amplitude.",
+    "The stripes get thinner and more numerous, or wider and fewer. That is frequency."
+   ],
+   "trap": "Judging from the first frame. All four videos start as vertical stripes, so the still picture does not give the answer. Mixing up phase and frequency is the other common slip: in phase the number of stripes stays the same."
+  },
+  {
+   "given": [],
+   "opts": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "pics": [
+    "q11-sdA",
+    "q11-sdB",
+    "q11-sdC",
+    "q11-sdD",
+    "q11-sfd1",
+    "q11-sfd2",
+    "q11-sfd3",
+    "q11-sfd4"
+   ],
+   "varies": "The order of the pictures may change.",
+   "check": "Each spectrum is used once. The two fine-stripe pictures take the two spectra with the dots far apart.",
+   "example": null,
+   "gen": "w11-spectra",
+   "same": null,
+   "n": 6,
+   "kind": "Matching",
+   "q": "Match the images in the Spatial Domain (SD) to their spectra in the Spatial Frequency Domain (SFD).",
+   "ans": "A matches 2. B matches 3. C matches 4. D matches 1.",
+   "method": [
+    "Every spectrum has a bright centre dot and one pair of dots. Make two checks.",
+    "Check 1, the direction. The pair of dots lies at right angles to the stripes. Vertical stripes give a left-right pair. Horizontal stripes give an up-down pair.",
+    "Check 2, the spacing. Fine stripes are a high frequency, so the dots sit far from the centre. Wide stripes are a low frequency, so the dots sit close to the centre.",
+    "A has fine horizontal stripes, so an up-down pair far apart, which is 2. B has wide vertical stripes, so a left-right pair close in, which is 3. C has wide horizontal stripes, which is 4. D has fine vertical stripes, which is 1."
+   ],
+   "trap": "Matching vertical stripes to a vertical pair of dots. The dots lie along the direction in which brightness changes, which is across the stripes."
+  },
+  {
+   "given": [],
+   "opts": [
+    "1",
+    "2",
+    "3"
+   ],
+   "pics": [
+    "q11-coffee",
+    "q11-brick",
+    "q11-sugar",
+    "q11-real1",
+    "q11-real2",
+    "q11-real3"
+   ],
+   "varies": "The order of the pictures may change.",
+   "check": "",
+   "example": null,
+   "gen": null,
+   "same": null,
+   "n": 7,
+   "kind": "Matching",
+   "q": "Match the real-world images in the Spatial Domain (SD) to their spectra in the Spatial Frequency Domain (SFD).",
+   "ans": "A (Coffee Foam) matches 2. B (Brick Pile) matches 3. C (Sugar Cubes) matches 1.",
+   "method": [
+    "Look for straight edges in the picture. Each set of parallel edges gives a bright line through the centre of the spectrum, at right angles to the edges.",
+    "Coffee foam is round bubbles with edges in every direction. Its spectrum has no lines, only a round glow. That is 2.",
+    "Bricks have horizontal and vertical edges only. Their spectrum is an upright cross. That is 3.",
+    "Sugar cubes lie at several angles, so their spectrum has an upright cross and diagonal lines as well, like a star. That is 1."
+   ],
+   "trap": "Giving the bricks the star. Count the edge directions in the picture. Two directions make a plain cross. More than two make a star."
+  },
+  {
+   "given": [],
+   "opts": [
+    "original (all pass)",
+    "low pass",
+    "high pass"
+   ],
+   "pics": [
+    "q11-ayeA",
+    "q11-ayeB",
+    "q11-ayeC"
+   ],
+   "varies": "The order of the pictures may change.",
+   "check": "",
+   "example": null,
+   "gen": null,
+   "same": null,
+   "n": 8,
+   "kind": "Matching",
+   "q": "Aye Aye! Match the image to the Spatial Frequency Domain (SFD) filter type:",
+   "ans": "A: original (all pass). B: low pass. C: high pass.",
+   "method": [
+    "Low frequencies hold the smooth areas and the overall brightness and colour. High frequencies hold edges and fine detail such as fur.",
+    "The sharp, normal photo has everything. That is the original, all pass.",
+    "The blurred photo has kept the smooth areas and lost the detail. That is low pass.",
+    "The flat grey photo with only outlines and hairs has kept the detail and lost the smooth areas. That is high pass."
+   ],
+   "trap": "Swapping low pass and high pass. The name says what is kept. Low pass keeps the low frequencies, so the result is blurred."
+  },
+  {
+   "given": [],
+   "opts": [
+    "band pass",
+    "all pass",
+    "band reject",
+    "no pass",
+    "high pass",
+    "low pass"
+   ],
+   "pics": [
+    "q11-maskA",
+    "q11-maskB",
+    "q11-maskC",
+    "q11-maskD",
+    "q11-maskE",
+    "q11-maskF"
+   ],
+   "varies": "The order of the masks may change.",
+   "check": "The six masks are three pairs, and each mask is the inverse of its partner. All pass and no pass. Low pass and high pass. Band pass and band reject.",
+   "example": null,
+   "gen": "w11-masks",
+   "same": null,
+   "n": 9,
+   "kind": "Matching",
+   "q": "Match the 2D filters in the Spatial Frequency Domain (SFD) to their Outcomes.",
+   "ans": "A: band pass. B: all pass. C: band reject. D: no pass. E: high pass. F: low pass.",
+   "method": [
+    "White passes and black blocks. The centre of the mask is the low frequencies and the outside is the high frequencies.",
+    "All white is all pass. All black is no pass.",
+    "A white disc in the centre keeps only the low frequencies. That is low pass. A black disc in the centre removes them. That is high pass.",
+    "A white ring keeps a middle band. That is band pass. A black ring removes a middle band. That is band reject."
+   ],
+   "trap": "Naming the mask after the black area. Name it after what the white area keeps."
+  },
+  {
+   "given": [],
+   "opts": [
+    "decomposition",
+    "decimation",
+    "disintegration",
+    "disassembly",
+    "dissection"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 10,
+   "kind": "Multiple choice",
+   "q": "When we determine the set of 2D sinewave signals that, if added together, would reconstruct an image, what is this process called?",
+   "ans": "decomposition",
+   "method": [
+    "Finding the parts that make up a whole is decomposition. Here the parts are 2D sine waves and the whole is the image.",
+    "The opposite direction, adding the sine waves to build the image, is synthesis. Question 11 asks for that."
+   ],
+   "trap": "Choosing decimation. Decimation means throwing samples away to make a signal smaller."
+  },
+  {
+   "given": [],
+   "opts": [
+    "synthesis",
+    "supremum",
+    "synesthesia",
+    "superannuation",
+    "subsumption"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": 10,
+   "n": 11,
+   "kind": "Multiple choice",
+   "q": "When we create a more complicated signal by adding simple (e.g., sinusoidal) signals together, what is this process called?",
+   "ans": "synthesis",
+   "method": [
+    "Building a whole from simple parts is synthesis. A music synthesiser builds sounds by adding simple waves.",
+    "The opposite direction, splitting a signal into its sine waves, is decomposition. Question 10 asks for that."
+   ],
+   "trap": "Swapping this answer with Question 10. Synthesis adds waves together. Decomposition finds them."
+  },
+  {
+   "given": [],
+   "opts": [],
+   "pics": [
+    "q11-fan"
+   ],
+   "varies": "The angle asked for.",
+   "check": "Every fan appears twice, on opposite sides of the centre. The two wedges of the answer must be opposite each other.",
+   "example": null,
+   "gen": null,
+   "same": null,
+   "n": 12,
+   "kind": "Numeric",
+   "q": "Below is a diagram showing 8 orientation filters (1..8) in the Spatial Frequency Domain (SFD), sometimes called fan filters. Which fan filter might we use to select line structures from the Spatial Domain that are pointing -45°, where 0° corresponds to vertical?",
+   "ans": "5",
+   "method": [
+    "A set of parallel lines in the image puts its energy in the spectrum along the direction at right angles to the lines.",
+    "Lines at −45° from vertical lean towards the upper left. The direction at right angles to them runs from the lower left to the upper right.",
+    "Find the wedge that lies along that diagonal, in the upper right and the lower left of the diagram. On this diagram that is fan 5."
+   ],
+   "trap": "Picking the wedge that points the same way as the lines, which is fan 1 or 8 in the upper left. The spectrum of a line is turned through 90° from the line. Also, the wedges in the diagram are not numbered in order round the circle, so read the labels."
+  },
+  {
+   "given": [],
+   "opts": [
+    "Gaussian noise",
+    "Uniform Noise",
+    "Spike Noise",
+    "Periodic Noise",
+    "Slightly Upsetting Noise"
+   ],
+   "pics": [
+    "q11-noise"
+   ],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 13,
+   "kind": "Multiple choice",
+   "q": "What type of noise, represented in the image below, is relatively easy to remove with in the Spatial Frequency Domain (SFD) but very difficult to remove in the Spatial Domain (SD)?",
+   "ans": "Periodic Noise",
+   "method": [
+    "The picture has regular light and dark bands across it. A pattern that repeats at one frequency and one angle is periodic noise.",
+    "In the spectrum that pattern is only a few bright dots. Blank those dots out and transform back, and the bands are gone.",
+    "A sliding window filter in the spatial domain cannot do this, because the bands are wider than the window and cover every pixel."
+   ],
+   "trap": "Choosing Gaussian or spike noise. Those are random from pixel to pixel. Bands that repeat evenly are periodic."
+  },
+  {
+   "given": [],
+   "opts": [
+    "Digital Convolution Tapping",
+    "Discrete Cosine Transform",
+    "Decimal Compression Transfer",
+    "Dot Code Targetting",
+    "Dual Category Tiling"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": null,
+   "n": 14,
+   "kind": "Multiple choice",
+   "q": "The JPEG lossy-compressed image format makes use of an operation that is very similar to conversion from the Spatial Domain (SD) to the Spatial Frequency Domain (SFD). The acronym of this operation is DCT. What does DCT stand for?",
+   "ans": "Discrete Cosine Transform",
+   "method": [
+    "JPEG splits the image into 8 × 8 blocks and turns each block into a set of cosine waves. That step is the Discrete Cosine Transform.",
+    "Discrete because it works on pixels, which are samples. Cosine because it uses cosine waves only. Transform because it moves the block into a frequency form."
+   ],
+   "trap": "Picking an option with Compression in it because JPEG compresses. The DCT itself does not compress. It only makes the block easy to compress."
+  },
+  {
+   "given": [],
+   "opts": [
+    "horizontal components",
+    "vertical components",
+    "low frequency components",
+    "high frequency components",
+    "DC component"
+   ],
+   "pics": [],
+   "varies": "",
+   "check": "",
+   "example": null,
+   "gen": "w11-facts",
+   "same": 14,
+   "n": 15,
+   "kind": "Multiple choice",
+   "q": "The JPEG lossy-compressed image format exploits limitations in the human vision system (HVS) by more coarsely representing what components of each DCT block?",
+   "ans": "high frequency components",
+   "method": [
+    "The eye is poor at seeing fine detail, which is the high frequencies.",
+    "JPEG stores the high frequency components of each block with fewer levels, or drops them. That saves space and is hard to see."
+   ],
+   "trap": "Choosing the DC component or the low frequencies. Those hold the overall brightness of the block. The eye notices errors there at once, so JPEG keeps them accurate."
+  }
+ ]
+}

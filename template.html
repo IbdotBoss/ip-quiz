@@ -290,8 +290,8 @@ const LOOK = [
   { id: "plots9", h: "Surface plots of edge kernels", from: `<a href="#/q/9/11">Quiz 09, Question 11</a>`, p: "Find the Laplacian first. Then tell Sobel from Prewitt by looking along the high edge.", items: [
     ["q9-lapKernel", "Laplacian", "One spike in the middle with a dip all round it. The same in every direction."], ["q9-robKernel", "Robert's Cross", "A coarse mesh, because the kernel is 2 × 2. One hump and one dip across the diagonal."],
     ["q9-prewKernel", "Prewitt", "A plain ramp, level along its length. The weights are 1, 1, 1."], ["q9-sobKernel", "Sobel", "A ramp whose ridge and valley bulge in the middle. The weights are 1, 2, 1."]] },
-  { id: "masks", h: "Frequency filter masks", from: `the Lecture 11 slides`, p: "White passes and black blocks. Low frequencies are at the centre. Name the filter after what the white area keeps.", items: [
-    ["w11-low", "Low-pass", "A white disc in the middle."], ["w11-high", "High-pass", "A black disc in the middle."], ["w11-bandpass", "Band-pass", "A white ring."], ["w11-bandreject", "Band-reject", "A black ring."]] },
+  { id: "masks", h: "Frequency filter masks", from: `<a href="#/q/11/9">Quiz 11, Question 9</a>`, p: "White passes and black blocks. Low frequencies are at the centre. Name the filter after what the white area keeps.", items: [
+    ["q11-maskF", "Low pass", "A white disc in the middle. The picture comes out blurred."], ["q11-maskE", "High pass", "A black disc in the middle. Only edges and fine detail are left."], ["q11-maskA", "Band pass", "A white ring."], ["q11-maskC", "Band reject", "A black ring."], ["q11-maskB", "All pass", "All white. The picture is unchanged."], ["q11-maskD", "No pass", "All black. Nothing is left."]] },
 ];
 const NINTH = "1/9", KERNELS = [
   ["Mean", [["k", [[NINTH, NINTH, NINTH], [NINTH, NINTH, NINTH], [NINTH, NINTH, NINTH]]]], "Adds up to 1. Largest output 255. The 5 × 5 mean uses 1/25. Flip: no change."],
@@ -315,6 +315,7 @@ const PIC = {
   "q7-xRayThumbsUp": ["Original", 438, 329], "q7-xGaussian": ["A", 438, 329], "q7-xSalt": ["B", 438, 329], "q7-xPepper": ["C", 438, 329], "q7-xSaltPepper": ["D", 438, 329],
   "q8-sharpenKernel": ["A", 560, 421], "q8-gaussianKernel": ["B", 560, 421], "q8-embossKernel": ["C", 560, 421], "q8-meanKernel": ["D", 560, 421],
   "q10-orig": ["Original", 600, 400], "q10-A": ["A", 480, 320], "q10-B": ["B", 480, 320], "q10-C": ["C", 480, 320], "q10-D": ["D", 480, 320], "q10-E": ["E", 480, 320], "q10-F": ["F", 480, 320], "q10-ascii": ["ASCII table", 1200, 798], "q10-tap": ["Tap Code grid", 474, 367], "q10-vector": ["Vector image", 703, 660],
+  "q11-sineA": ["A", 699, 660], "q11-sineB": ["B", 687, 660], "q11-sineC": ["C", 710, 660], "q11-videos": ["The four videos, first frames", 1061, 624], "q11-sdA": ["A", 290, 290], "q11-sdB": ["B", 290, 290], "q11-sdC": ["C", 290, 290], "q11-sdD": ["D", 290, 290], "q11-sfd1": ["1", 290, 290], "q11-sfd2": ["2", 290, 290], "q11-sfd3": ["3", 290, 290], "q11-sfd4": ["4", 290, 290], "q11-coffee": ["A: Coffee Foam", 256, 256], "q11-brick": ["B: Brick Pile", 256, 256], "q11-sugar": ["C: Sugar Cubes", 256, 256], "q11-real1": ["1", 256, 256], "q11-real2": ["2", 256, 256], "q11-real3": ["3", 256, 256], "q11-ayeA": ["A", 293, 440], "q11-ayeB": ["B", 293, 440], "q11-ayeC": ["C", 293, 440], "q11-maskA": ["A", 288, 288], "q11-maskB": ["B", 288, 288], "q11-maskC": ["C", 288, 288], "q11-maskD": ["D", 288, 288], "q11-maskE": ["E", 288, 288], "q11-maskF": ["F", 288, 288], "q11-fan": ["Fan filters", 274, 266], "q11-noise": ["Noisy image", 372, 440],
   "q9-robKernel": ["A", 560, 421], "q9-lapKernel": ["B", 560, 421], "q9-sobKernel": ["C", 560, 421], "q9-prewKernel": ["D", 560, 421],
 };
 
