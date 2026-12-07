@@ -106,6 +106,9 @@ button.p:hover{background:var(--ink-2)}
 .work div{margin:4px 0}
 .ansbar{display:flex;align-items:stretch;border:2px solid var(--right);border-radius:var(--r);margin:8px 0 0;overflow:hidden}
 .ansbar .tk{flex:0 0 44px;display:grid;place-items:center;background:var(--right);color:var(--paper)}
+.ansbar .figs{margin:4px 0}
+.mx.wkm td{height:auto;padding:8px 10px;font-size:var(--t-s);min-width:96px}
+.work .scroll{margin:4px 0}
 .ansbar .av{padding:8px 12px;min-width:0;overflow-wrap:break-word;align-self:center}
 
 /* image matrices are tables, kernels are bracketed, as on Canvas */
@@ -971,7 +974,25 @@ const picHTML = (c) => {
 };
 const KERNEL = /^(k|S$|TL$|TR$|BL$|BR$)/;
 const TICKS = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
-const ansbar = a => `<div class="ansbar"><span class="tk">${TICKS}</span><span class="av">${inl(a)}</span></div>`;
+const ansbar = (a, mats) => `<div class="ansbar"><span class="tk">${TICKS}</span><span class="av">${mats ? `<span class="figs">${mats.map(([cap, m]) => `<figure>${cap ? `<figcaption>${cap}</figcaption>` : ""}${matHTML(m, "plain")}</figure>`).join("")}</span>` : inl(a)}</span></div>`;
+// An answer written as "Row 1: 1, 2. Row 2: 3, 4." or "1 2 / 3 4" is drawn as a matrix.
+const NUMCELL = /^[-−]?\d+(\.\d+)?$/;
+const gridOf = a => {
+  let m = [...String(a).matchAll(/Row \d+: ([^.]*)\./g)].map(x => x[1].split(", "));
+  if (m.length < 2 || String(a).replace(/Row \d+: [^.]*\.\s*/g, "") !== "") m = /^[^A-Za-z]+( \/ [^A-Za-z]+)+$/.test(a) ? String(a).split(" / ").map(r => r.trim().split(/\s+/)) : null;
+  return m && m.every(r => r.length === m[0].length && r.every(c => NUMCELL.test(c))) ? m : null;
+};
+// Working written one line per row, one sum per pixel, is drawn as a matrix of sums.
+const workGrid = (lines, cols) => {
+  const rows = lines.map(l => (l.match(/^Row \d+: (.*?)\.?$/) || [])[1]).map(r => r && r.split(", "));
+  return rows.length > 1 && rows.every(r => r && r.length === cols) ? `<div class="scroll"><table class="mx wkm"><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : null;
+};
+function exampleHTML(ex) {
+  const g = gridOf(ex.answer), inBar = ex.m && (ex.m2 || g || /^See the matrix/.test(ex.answer));
+  const mats = inBar ? [[ex.m2 ? "Cross correlation" : "", ex.m]].concat(ex.m2 ? [["Convolution", ex.m2]] : []) : !ex.m && g ? [["", g]] : null;
+  const cols = (ex.m || g || [[]])[0].length, wg = cols ? workGrid(ex.working || [], cols) : null;
+  return `<div class="work">${wg || (ex.working || []).map(workLine).join("")}</div>${ex.m && !inBar ? figs([{ cap: "", m: ex.m }]) : ""}${ansbar(ex.answer, mats)}`;
+}
 const workLine = l => /=/.test(l) && !(l.replace(/(max|min|round|arctan|sqrt|mean|log|floor|ceil)/g, "").match(/[A-Za-z]{3,}/)) ? `<div class="m">${mathHTML(l)}</div>` : `<div>${inl(l)}</div>`;
 function cardHTML(w, c) {
   const ex = c.example;
@@ -993,7 +1014,7 @@ ${!ex ? sec("Answer", c.ans ? ansbar(c.ans) : "") : ""}
 ${sec("Method", c.method && c.method.length ? (c.method.length === 1 ? `<p>${inl(c.method[0])}</p>` : `<ol>${c.method.map(m => `<li>${inl(m)}</li>`).join("")}</ol>`) : "")}
 ${sec("Check", c.check ? `<p>${inl(c.check)}</p>` : "", "check")}
 ${sec("Trap", c.trap ? `<div class="trap">${inl(c.trap)}</div>` : "")}
-${ex ? sec("Worked example", `<div class="work">${(ex.working || []).map(workLine).join("")}</div>${ex.m ? figs([{ cap: ex.m2 ? "Cross correlation" : "", m: ex.m }].concat(ex.m2 ? [{ cap: "Convolution", m: ex.m2 }] : [])) : ""}${ansbar(ex.answer)}`) : ""}
+${ex ? sec("Worked example", exampleHTML(ex)) : ""}
 ${c.gen && gen(c.gen) ? `<a class="btn" href="#/try/${c.gen}/${w}-${c.n}">${SHUFFLED.includes(c.gen) ? "Try with shuffled letters" : "Try with new numbers"}</a>` : ""}
 </div>
 </article>`;
