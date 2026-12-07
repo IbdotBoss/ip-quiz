@@ -773,7 +773,8 @@
     "Round at the end. Keep the raw value, even if it is above 255 or below 0.",
     "The flip does not matter. The mean kernel looks the same after a 180° turn."
    ],
-   "trap": "Stopping at the error L − blurred (127 here), or limiting 376 to 255. The question asks for the raw value."
+   "trap": "Stopping at the error L − blurred (127 here), or limiting 376 to 255. The question asks for the raw value.",
+   "tex": "\\text{usm}(L) = L + (L - L * k)"
   }
  ]
 }

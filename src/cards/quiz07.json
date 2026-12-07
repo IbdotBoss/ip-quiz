@@ -322,7 +322,8 @@
     "Find the smallest and the largest pixel in the window.",
     "Add them and divide by 2. If the result ends in .5, round it up."
    ],
-   "trap": "Using the median or the mean of all nine. Midpoint uses only two pixels, the min and the max. Also 109.5 becomes 110, not 109."
+   "trap": "Using the median or the mean of all nine. Midpoint uses only two pixels, the min and the max. Also 109.5 becomes 110, not 109.",
+   "tex": "\\text{midpoint}(w) = \\left\\lfloor \\frac{\\max(w) + \\min(w)}{2} \\right\\rceil"
   },
   {
    "given": [],

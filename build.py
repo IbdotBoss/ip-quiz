@@ -27,6 +27,16 @@ for d in cards.values():
     for c in d["cards"]:
         if c.get("gen") and c["gen"] not in gen_ids:
             sys.exit("quiz %s question %s points at a generator that does not exist: %s" % (d["quiz"], c["n"], c["gen"]))
+# Formulas are written in LaTeX in the card's "tex" field and typeset here by KaTeX (npm install once).
+texs = sorted({c["tex"] for d in cards.values() for c in d["cards"] if c.get("tex")})
+r = subprocess.run(["node", "render_tex.js"], cwd=HERE, input=json.dumps(texs), capture_output=True, text=True, encoding="utf8")
+if r.returncode:
+    sys.exit("KaTeX failed: " + r.stderr[-600:])
+html = dict(zip(texs, json.loads(r.stdout)))
+for d in cards.values():
+    for c in d["cards"]:
+        if c.get("tex"):
+            c["texHtml"] = html[c.pop("tex")]
 cards_js = json.dumps(cards, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 out = (tpl.replace("/*FONT*/", b64("Lato-400.woff2")).replace("/*FONTB*/", b64("Lato-700.woff2"))
@@ -37,5 +47,5 @@ out = (tpl.replace("/*FONT*/", b64("Lato-400.woff2")).replace("/*FONTB*/", b64("
 # The quiz pictures live in docs/img, so the two copies point at them from different places.
 for path, img in ((os.path.join(HERE, "docs", "index.html"), "img/"), (os.path.join(HERE, "index.html"), "docs/img/")):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w", encoding="utf8").write(out.replace("/*IMG*/", img))
+    open(path, "w", encoding="utf8").write(out.replace("/*VENDOR*/", img.replace("img/", "vendor/")).replace("/*IMG*/", img))
 print("wrote", len(out) // 1024, "KB,", sum(len(d["cards"]) for d in cards.values()), "cards from", len(cards), "quizzes")

@@ -1,0 +1,4 @@
+{
+  "private": true,
+  "devDependencies": { "katex": "0.16.11" }
+}

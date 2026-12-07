@@ -169,7 +169,8 @@
     "answer": "111"
    },
    "gen": "w4-stretchparts",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
   },
   {
    "n": 6,
@@ -228,7 +229,8 @@
     "answer": "2.71"
    },
    "gen": "w4-stretchparts",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
   },
   {
    "n": 7,
@@ -255,7 +257,8 @@
     "answer": "0, 255, 38"
    },
    "gen": "w4-stretchparts",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
   },
   {
    "n": 8,
@@ -310,7 +313,8 @@
     "answer": "0, 8, 10, 98, 161, 216, 243, 255"
    },
    "gen": "w4-stretchmap",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
   },
   {
    "n": 9,
@@ -371,7 +375,8 @@
     "answer": "150"
    },
    "gen": "w4-alpha",
-   "same": null
+   "same": null,
+   "tex": "\\text{pixel at percentile } p = L_{\\mathit{sorted}}\\left( \\left\\lceil p\\,(M \\times N + 1) \\right\\rfloor \\right)"
   },
   {
    "n": 10,
@@ -418,7 +423,8 @@
     "answer": "3"
    },
    "gen": "w4-cumbars",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
   },
   {
    "n": 11,
@@ -443,7 +449,8 @@
     "answer": "16383"
    },
    "gen": "w4-cumbars",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
   },
   {
    "n": 12,
@@ -523,7 +530,8 @@
     "answer": "0, 32, 64, 96, 159, 191, 223, 255"
    },
    "gen": "w4-equalise",
-   "same": null
+   "same": null,
+   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
   },
   {
    "n": 14,

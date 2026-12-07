@@ -417,7 +417,8 @@
     "Output = 8 × (best three) − 3 × (ring total). This works because 5 = 8 − 3.",
     "The flip does not matter. Turning the whole bank through 180° gives the same eight kernels in a different order, so the largest output is the same."
    ],
-   "trap": "Including the centre pixel (181 here) in a sum, or picking the three largest ring pixels when they are not next to each other."
+   "trap": "Including the centre pixel (181 here) in a sum, or picking the three largest ring pixels when they are not next to each other.",
+   "tex": "C(i,j) = \\max_{z = 1 \\ldots 8} E^{(z)}(i,j)"
   },
   {
    "given": [
@@ -485,7 +486,8 @@
     "Take the absolute value of each and give the larger one.",
     "The flip only changes the sign of Gx and Gy. The absolute value removes the sign, so the answer is the same with or without the flip."
    ],
-   "trap": "Adding |Gx| and |Gy| (142 here) or using √(Gx² + Gy²). Read which formula the question gives. This one asks for the larger of the two."
+   "trap": "Adding |Gx| and |Gy| (142 here) or using √(Gx² + Gy²). Read which formula the question gives. This one asks for the larger of the two.",
+   "tex": "\\nabla I(x,y) = G_{xy} = \\max\\left(|G_x|,\\ |G_y|\\right)"
   },
   {
    "given": [],
@@ -600,7 +602,8 @@
     "Gxy = √(Gx² + Gy²). Round at the end.",
     "The flip only changes the sign of Gx and Gy (right − left and bottom − top). Squaring removes the sign, so the answer is the same with or without the flip."
    ],
-   "trap": "Including the centre pixel (237 here). Both kernels have 0 at the centre. Also do not round Gx or Gy part way through."
+   "trap": "Including the centre pixel (237 here). Both kernels have 0 at the centre. Also do not round Gx or Gy part way through.",
+   "tex": "\\nabla I(x,y) = G_{xy} = \\sqrt{G_x^{\\,2} + G_y^{\\,2}}"
   },
   {
    "given": [
@@ -691,7 +694,8 @@
     "θ = arctan(Gy ÷ Gx) with the calculator in degrees. Gy goes on top. Keep the signs of Gx and Gy when dividing.",
     "The flip changes the sign of both Gx and Gy. The two minus signs cancel in the division, so the angle is the same with or without the flip."
    ],
-   "trap": "Leaving the calculator in radians (0.44 here), dividing Gx by Gy, or forgetting the weight of 2. Also rounding the division first. arctan(0.4732) gives 25.32, but the exact value 25.3251 rounds to 25.33. Keep the full value on the calculator and round once at the end."
+   "trap": "Leaving the calculator in radians (0.44 here), dividing Gx by Gy, or forgetting the weight of 2. Also rounding the division first. arctan(0.4732) gives 25.32, but the exact value 25.3251 rounds to 25.33. Keep the full value on the calculator and round once at the end.",
+   "tex": "\\theta = \\arctan\\left( \\frac{G_y}{G_x} \\right)"
   },
   {
    "given": [],
@@ -1070,7 +1074,8 @@
     "Type the nine squares into the calculator as one sum, such as 41² + 24² + ..., and press =.",
     "Divide the sum by w² = 9. Round to 2 decimal places."
    ],
-   "trap": "Adding the differences before squaring, so negatives cancel. Also dividing by w = 3 instead of w² = 9. Write the answer as 6060.11, with no thousands comma."
+   "trap": "Adding the differences before squaring, so negatives cancel. Also dividing by w = 3 instead of w² = 9. Write the answer as 6060.11, with no thousands comma.",
+   "tex": "\\text{MSE}(L,t) = \\frac{1}{w^2} \\sum_{i=1}^{w}\\sum_{j=1}^{w} \\left( L(i,j) - t(i,j) \\right)^2"
   }
  ]
 }

@@ -22,3 +22,7 @@ A cheatsheet for the MOD002643 Image Processing in-class test at ARU. The test d
 - `fonts/`: Lato, KaTeX Main and KaTeX Math (OFL)
 
 See `design.md` for the design decisions.
+
+## Formulas
+
+Each card's formula is LaTeX in the `tex` field of `src/cards/quizNN.json`. `build.py` typesets it with KaTeX, so run `npm install` once before building. The KaTeX stylesheet and fonts are in `docs/vendor/katex`.

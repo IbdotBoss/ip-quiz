@@ -27,7 +27,8 @@
     "answer": "54"
    },
    "gen": "w2-dist",
-   "same": null
+   "same": null,
+   "tex": "d_{\\mathit{cityblock}}(a,b) = \\sum_{k=1}^{D} |a_k - b_k|"
   },
   {
    "n": 2,
@@ -53,7 +54,8 @@
     "answer": "152"
    },
    "gen": "w2-dist",
-   "same": 1
+   "same": 1,
+   "tex": "d_{\\mathit{chessboard}}(a,b) = \\max\\left(|a_i - b_i|,\\ |a_j - b_j|\\right)"
   },
   {
    "n": 3,
@@ -81,7 +83,8 @@
     "answer": "57.72"
    },
    "gen": "w2-dist",
-   "same": 1
+   "same": 1,
+   "tex": "d_{\\mathit{euclidean}}(a,b) = \\sqrt{(a_i - b_i)^2 + (a_j - b_j)^2}"
   },
   {
    "n": 4,
@@ -128,7 +131,8 @@
     "answer": "97.56"
    },
    "gen": "w2-bright",
-   "same": null
+   "same": null,
+   "tex": "\\bar{L}_{\\mathit{arith}} = \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} L_{i,j}"
   },
   {
    "n": 5,
@@ -175,7 +179,8 @@
     "answer": "48.61"
    },
    "gen": "w2-bright",
-   "same": null
+   "same": null,
+   "tex": "\\bar{L}_{\\mathit{harm}} = (MN) \\Big/ \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\frac{1}{L_{i,j}}"
   },
   {
    "n": 6,
@@ -222,7 +227,8 @@
     "answer": "98"
    },
    "gen": "w2-bright",
-   "same": null
+   "same": null,
+   "tex": "\\bar{L}_{\\mathit{geom}} = \\left( \\prod_{i=1}^{M}\\prod_{j=1}^{N} L_{i,j} \\right)^{\\frac{1}{MN}} = \\exp\\left( \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\ln L_{i,j} \\right)"
   },
   {
    "n": 7,
@@ -279,7 +285,8 @@
     "answer": "248"
    },
    "gen": "w2-contrast",
-   "same": null
+   "same": null,
+   "tex": "C_{\\mathit{range}}(L) = L_{\\mathit{max}} - L_{\\mathit{min}}"
   },
   {
    "n": 8,
@@ -336,7 +343,8 @@
     "answer": "0.95"
    },
    "gen": "w2-contrast",
-   "same": 7
+   "same": 7,
+   "tex": "C_{\\mathit{normRange}}(L) = \\frac{L_{\\mathit{max}} - L_{\\mathit{min}}}{2^{b} - 1}"
   },
   {
    "n": 9,
@@ -393,7 +401,8 @@
     "answer": "0.95"
    },
    "gen": "w2-contrast",
-   "same": 7
+   "same": 7,
+   "tex": "C_{\\mathit{mich}}(L) = \\frac{L_{\\mathit{max}} - L_{\\mathit{min}}}{L_{\\mathit{max}} + L_{\\mathit{min}}}"
   },
   {
    "n": 10,
@@ -442,7 +451,8 @@
     "answer": "38.61"
    },
    "gen": "w2-contrast",
-   "same": null
+   "same": null,
+   "tex": "C_{\\mathit{rms}}(L) = \\sqrt{ \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\left( L_{i,j} - \\bar{L} \\right)^2 }"
   },
   {
    "n": 11,

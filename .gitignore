@@ -3,3 +3,4 @@ __pycache__/
 .work/
 .claude/
 comps/
+node_modules/

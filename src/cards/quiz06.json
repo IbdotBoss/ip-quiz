@@ -846,7 +846,8 @@
     "answer": "198"
    },
    "gen": "w6-bilinear",
-   "same": null
+   "same": null,
+   "tex": "\\begin{aligned} L(i,j) = {} & L(1,1)\\,\\frac{(M-i)(N-j)}{MN} \\\\[6pt] & {} + L(1,N)\\,\\frac{(M-i)\\,j}{MN} \\\\[6pt] & {} + L(M,1)\\,\\frac{i\\,(N-j)}{MN} \\\\[6pt] & {} + L(M,N)\\,\\frac{i\\,j}{MN} \\end{aligned}"
   }
  ]
 }
