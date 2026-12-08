@@ -242,8 +242,8 @@
    "pics": [],
    "varies": "The starting Lmin, Lmax and number of shades.",
    "method": [
-    "After a stretch the darkest pixel is always b, which is 0. So the new Lmin is 0.",
-    "After a stretch the brightest pixel is always t. So the new Lmax is 255.",
+    "After a stretch the darkest pixel is always 0, the bottom of the 8-bit range. So the new Lmin is 0.",
+    "After a stretch the brightest pixel is always 255, the top of the 8-bit range. So the new Lmax is 255.",
     "A stretch is one-to-one. Each old grey level gets its own new grey level, so the number of unique shades stays the same. Copy it from the question."
    ],
    "check": "No calculation is needed. The old Lmin and Lmax do not appear in the answer.",

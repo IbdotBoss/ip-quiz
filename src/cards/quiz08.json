@@ -180,7 +180,7 @@
    "opts": [],
    "pics": [],
    "varies": "The pixel values.",
-   "check": "The answer is an average, so it sits between the smallest and largest pixel in the window. Here that is between 1 and 249, near the middle.",
+   "check": "The answer is an average, so it sits between the smallest and largest pixel in the window. Here that is between 1 and 249.",
    "example": {
     "working": [
      "Window rows 2 to 6, columns 1 to 5.",

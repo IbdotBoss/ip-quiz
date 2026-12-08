@@ -136,7 +136,7 @@
     "The stripes fade towards flat grey or grow stronger and stay where they are. That is amplitude.",
     "The stripes get thinner and more numerous, or wider and fewer. That is frequency."
    ],
-   "trap": "Judging from the first frame. All four videos start as vertical stripes, so the still picture does not give the answer. Mixing up phase and frequency is the other common slip: in phase the number of stripes stays the same."
+   "trap": "Judging from the first frame. The property is the thing that changes while the video plays, so a still picture does not give the answer. Mixing up phase and frequency is the other common slip: in phase the number of stripes stays the same."
   },
   {
    "given": [],
@@ -337,9 +337,9 @@
    "method": [
     "A set of parallel lines in the image puts its energy in the spectrum along the direction at right angles to the lines.",
     "Lines at −45° from vertical lean towards the upper left. The direction at right angles to them runs from the lower left to the upper right.",
-    "Find the wedge that lies along that diagonal, in the upper right and the lower left of the diagram. On this diagram that is fan 5."
+    "Find that diagonal on the diagram, in the upper right and the lower left. Fans 5 and 4 sit on either side of it. The quiz accepts 5, the one of the two that is nearer the vertical axis."
    ],
-   "trap": "Picking the wedge that points the same way as the lines, which is fan 1 or 8 in the upper left. The spectrum of a line is turned through 90° from the line. Also, the wedges in the diagram are not numbered in order round the circle, so read the labels."
+   "trap": "Picking the wedge that points the same way as the lines, which is fan 1 or 8 in the upper left. The spectrum of a line is turned through 90° from the line. Also read the labels on the diagram. The numbers run down from 8 to 1 going clockwise from the top left."
   },
   {
    "given": [],

@@ -23,7 +23,7 @@
    "ans": "Outer Gradient",
    "method": [
     "An edge detection kernel outputs the boundaries of objects and gives nothing in flat areas.",
-    "A morphological gradient is the difference between a dilated or eroded image and another version of the image. The interior cancels out and only the outline is left. That is the same result as an edge detector.",
+    "The outer gradient is the dilated image minus the original image. The interior cancels out and only the outline is left. That is the same result as an edge detector.",
     "Dilation, erosion, opening and closing all output filled shapes that are grown, shrunk or tidied. None of them outputs an outline."
    ],
    "trap": "Choosing Dilation or Erosion. Each one moves the boundary, but only a gradient isolates it."
