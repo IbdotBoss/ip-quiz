@@ -847,7 +847,7 @@
    },
    "gen": "w6-bilinear",
    "same": null,
-   "tex": "\\begin{aligned} L(i,j) = {} & L(1,1)\\,\\frac{(M-i)(N-j)}{MN} \\\\[6pt] & {} + L(1,N)\\,\\frac{(M-i)\\,j}{MN} \\\\[6pt] & {} + L(M,1)\\,\\frac{i\\,(N-j)}{MN} \\\\[6pt] & {} + L(M,N)\\,\\frac{i\\,j}{MN} \\end{aligned}"
+   "tex": "\\begin{aligned} L_{i,j} = {} & \\left(L_{1,1}\\cdot\\frac{(M-i)(N-j)}{MN}\\right) \\\\[6pt] & {} + \\left(L_{1,N}\\cdot\\frac{(M-i)j}{MN}\\right) \\\\[6pt] & {} + \\left(L_{M,1}\\cdot\\frac{i(N-j)}{MN}\\right) \\\\[6pt] & {} + \\left(L_{M,N}\\cdot\\frac{ij}{MN}\\right) \\end{aligned}"
   }
  ]
 }

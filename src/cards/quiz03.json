@@ -27,7 +27,7 @@
    },
    "gen": "w3-togrey",
    "same": null,
-   "tex": "L(i,j) = \\frac{\\max(R,G,B) + \\min(R,G,B)}{2}"
+   "tex": "L_{i,j}=\\frac{\\max\\left(R_{i,j},G_{i,j},B_{i,j}\\right)+\\min\\left(R_{i,j},G_{i,j},B_{i,j}\\right)}{2}"
   },
   {
    "n": 2,
@@ -54,7 +54,7 @@
    },
    "gen": "w3-togrey",
    "same": null,
-   "tex": "L(i,j) = \\frac{R + G + B}{3}"
+   "tex": "L_{i,j}=\\frac{R_{i,j}+G_{i,j}+B_{i,j}}{3}"
   },
   {
    "n": 3,
@@ -80,12 +80,12 @@
    },
    "gen": "w3-togrey",
    "same": null,
-   "tex": "L(i,j) = 0.21R + 0.72G + 0.07B"
+   "tex": "L_{i,j}=0.21R_{i,j}+0.72G_{i,j}+0.07B_{i,j}"
   },
   {
    "n": 4,
    "kind": "Fill in the Blank",
-   "q": "Convert the greyscale image matrix L, below, to a binary image matrix, B, using a threshold value T = 119 (which is sRGB middle grey). Formula: B(i,j) = 0 if L(i,j) < T, 1 else",
+   "q": "Convert the greyscale image matrix L, below, to a binary image matrix, B, using a threshold value T = 119 (which is sRGB middle grey).",
    "given": [
     {
      "cap": "L",
@@ -123,7 +123,8 @@
    },
    "gen": "w3-thresh",
    "same": null,
-   "tex": "B(i,j) = \\begin{cases} 0 & \\text{if } L(i,j) < T \\\\ 1 & \\text{else} \\end{cases}"
+   "tex": "B(i,j) = \\begin{cases} 0 & \\text{if } L(i,j) < T \\\\ 1 & \\text{else} \\end{cases}",
+   "texOwn": true
   },
   {
    "n": 5,
@@ -425,7 +426,7 @@
   {
    "n": 10,
    "kind": "Fill in the Blank",
-   "q": "Perform low-pass thresholding to produce a binary image B from 8-bit greyscale image L using threshold value T = 64. Formula: B(i,j) = 1 if L(i,j) ≤ T, 0 else",
+   "q": "Perform low-pass thresholding to produce a binary image B from 8-bit greyscale image L using threshold value T = 64.",
    "given": [
     {
      "cap": "L",
@@ -469,12 +470,13 @@
    },
    "gen": "w3-thresh",
    "same": null,
-   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\le T \\\\ 0 & \\text{else} \\end{cases}"
+   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\le T \\\\ 0 & \\text{else} \\end{cases}",
+   "texOwn": true
   },
   {
    "n": 11,
    "kind": "Fill in the Blank",
-   "q": "Perform high-pass thresholding to produce a binary image B from 8-bit greyscale image L using threshold value T = 100. Formula: B(i,j) = 1 if L(i,j) ≥ T, 0 else",
+   "q": "Perform high-pass thresholding to produce a binary image B from 8-bit greyscale image L using threshold value T = 100.",
    "given": [
     {
      "cap": "L",
@@ -517,12 +519,13 @@
    },
    "gen": "w3-thresh",
    "same": 10,
-   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\ge T \\\\ 0 & \\text{else} \\end{cases}"
+   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\ge T \\\\ 0 & \\text{else} \\end{cases}",
+   "texOwn": true
   },
   {
    "n": 12,
    "kind": "Fill in the Blank",
-   "q": "Perform band-pass thresholding on image matrix L using threshold values T₁ = 64, T₂ = 100 to produce a binary image (mask). Formula: B(i,j) = 1 if L(i,j) ≥ T₁ ∧ L(i,j) ≤ T₂, 0 else",
+   "q": "Perform band-pass thresholding on image matrix L using threshold values T₁ = 64, T₂ = 100 to produce a binary image (mask).",
    "given": [
     {
      "cap": "L",
@@ -565,12 +568,13 @@
    },
    "gen": "w3-thresh",
    "same": 10,
-   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\ge T_1 \\land L(i,j) \\le T_2 \\\\ 0 & \\text{else} \\end{cases}"
+   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\ge T_1 \\land L(i,j) \\le T_2 \\\\ 0 & \\text{else} \\end{cases}",
+   "texOwn": true
   },
   {
    "n": 13,
    "kind": "Fill in the Blank",
-   "q": "Perform band-reject thresholding on image matrix L using threshold values T₁ = 120, T₂ = 180 to produce a binary image (mask). Formula: B(i,j) = 1 if L(i,j) ≤ T₁ ∨ L(i,j) ≥ T₂, 0 else",
+   "q": "Perform band-reject thresholding on image matrix L using threshold values T₁ = 120, T₂ = 180 to produce a binary image (mask).",
    "given": [
     {
      "cap": "L",
@@ -613,12 +617,13 @@
    },
    "gen": "w3-thresh",
    "same": 10,
-   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\le T_1 \\lor L(i,j) \\ge T_2 \\\\ 0 & \\text{else} \\end{cases}"
+   "tex": "B(i,j) = \\begin{cases} 1 & \\text{if } L(i,j) \\le T_1 \\lor L(i,j) \\ge T_2 \\\\ 0 & \\text{else} \\end{cases}",
+   "texOwn": true
   },
   {
    "n": 14,
    "kind": "Fill in the Blank",
-   "q": "We can use multi-band thresholding to select colour objects from an RGB image, which entails thresholding the red, green and blue channels are combining results. Given the RGB image below, enter the binary image mask, M, produced by applying the following multiband threshold operation where T₁ = 128, T₂ = 128, T₃ = 48: S(i,j) = 1 if (R(i,j) < T₁) ∧ (G(i,j) > T₂) ∧ (B(i,j) > T₃), 0 else",
+   "q": "We can use multi-band thresholding to select colour objects from an RGB image, which entails thresholding the red, green and blue channels are combining results. Given the RGB image below, enter the binary image mask, M, produced by applying the following multiband threshold operation where T₁ = 128, T₂ = 128, T₃ = 48:\n\nFormula: S(i,j) = 1 if (R(i,j) < T₁) ∧ (G(i,j) > T₂) ∧ (B(i,j) > T₃), 0 else",
    "given": [
     {
      "cap": "R",
@@ -688,12 +693,13 @@
     "answer": "Row 1: 0, 0, 0. Row 2: 1, 0, 1."
    },
    "gen": "w3-multiband",
-   "same": null
+   "same": null,
+   "tex": "S_{i,j}= \\begin{cases} 1 & \\text{if } (R_{i,j} < T_1) \\wedge (G_{i,j} > T_2) \\wedge (B_{i,j} > T_3)\\\\ 0 & \\text{else} \\end{cases}"
   },
   {
    "n": 15,
    "kind": "Fill in the Blank",
-   "q": "Apply low-pass thresholding with T = 100 to image L, below, and use the binary mask produced, B, to select pixels (i.e., isolate the object of interest). Formula: L′(i,j) = L(i,j) if B(i,j) = 1, 0 else",
+   "q": "Apply low-pass thresholding with T = 100 to image L, below, and use the binary mask produced, B, to select pixels (i.e., isolate the object of interest).",
    "given": [
     {
      "cap": "L",
@@ -736,7 +742,8 @@
    },
    "gen": "w3-select",
    "same": 10,
-   "tex": "L'(i,j) = \\begin{cases} L(i,j) & \\text{if } B(i,j) = 1 \\\\ 0 & \\text{else} \\end{cases}"
+   "tex": "L'(i,j) = \\begin{cases} L(i,j) & \\text{if } B(i,j) = 1 \\\\ 0 & \\text{else} \\end{cases}",
+   "texOwn": true
   }
  ]
 }

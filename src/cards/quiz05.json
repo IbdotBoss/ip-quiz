@@ -602,7 +602,7 @@
   {
    "n": 10,
    "kind": "Fill in the Blank",
-   "q": "Show the output image produced if morphological dilation is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre. Formula: A⊕S",
+   "q": "Show the output image produced if morphological dilation is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre.",
    "given": [
     {
      "cap": "A",
@@ -739,12 +739,13 @@
    },
    "gen": "w5-dilate",
    "same": null,
-   "tex": "A \\oplus S"
+   "tex": "A \\oplus S",
+   "texOwn": true
   },
   {
    "n": 11,
    "kind": "Fill in the Blank",
-   "q": "Show the output image produced if morphological erosion is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre. Formula: A⊖S",
+   "q": "Show the output image produced if morphological erosion is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre.",
    "given": [
     {
      "cap": "A",
@@ -881,12 +882,13 @@
    },
    "gen": "w5-erode",
    "same": null,
-   "tex": "A \\ominus S"
+   "tex": "A \\ominus S",
+   "texOwn": true
   },
   {
    "n": 12,
    "kind": "Fill in the Blank",
-   "q": "Show the output image produced if morphological closing is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre. Formula: A∙S = (A⊕S)⊖S",
+   "q": "Show the output image produced if morphological closing is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre.",
    "given": [
     {
      "cap": "A",
@@ -1025,12 +1027,13 @@
    },
    "gen": "w5-close",
    "same": null,
-   "tex": "A \\bullet S = (A \\oplus S) \\ominus S"
+   "tex": "A \\bullet S = (A \\oplus S) \\ominus S",
+   "texOwn": true
   },
   {
    "n": 13,
    "kind": "Fill in the Blank",
-   "q": "Show the output image produced if morphological opening is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre. Formula: A◯S = (A⊖S)⊕S",
+   "q": "Show the output image produced if morphological opening is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre.",
    "given": [
     {
      "cap": "A",
@@ -1167,12 +1170,13 @@
    },
    "gen": "w5-open",
    "same": null,
-   "tex": "A \\circ S = (A \\ominus S) \\oplus S"
+   "tex": "A \\circ S = (A \\ominus S) \\oplus S",
+   "texOwn": true
   },
   {
    "n": 14,
    "kind": "Fill in the Blank",
-   "q": "Show the output image produced if morphological gradient operator is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre. Formula: (A⊕S)−(A⊖S)",
+   "q": "Show the output image produced if morphological gradient operator is applied to image A using N4 structuring element, S. Assume that the origin (focal point) of the structuring element is at the centre.",
    "given": [
     {
      "cap": "A",
@@ -1307,7 +1311,8 @@
    },
    "gen": "w5-gradient",
    "same": null,
-   "tex": "(A \\oplus S) - (A \\ominus S)"
+   "tex": "(A \\oplus S) - (A \\ominus S)",
+   "texOwn": true
   },
   {
    "n": 15,

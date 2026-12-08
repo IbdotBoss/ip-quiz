@@ -28,7 +28,7 @@
    },
    "gen": "w2-dist",
    "same": null,
-   "tex": "d_{\\mathit{cityblock}}(a,b) = \\sum_{k=1}^{D} |a_k - b_k|"
+   "tex": "d_{cityblock}(a,b)=\\sum\\limits_{k=1}^{D}\\left|a_k-b_k\\right|"
   },
   {
    "n": 2,
@@ -55,7 +55,7 @@
    },
    "gen": "w2-dist",
    "same": 1,
-   "tex": "d_{\\mathit{chessboard}}(a,b) = \\max\\left(|a_i - b_i|,\\ |a_j - b_j|\\right)"
+   "tex": "d_{chessboard}(a,b)=\\max\\left(\\left|a_i-b_i\\right|,\\left|a_j-b_j\\right|\\right)"
   },
   {
    "n": 3,
@@ -84,7 +84,7 @@
    },
    "gen": "w2-dist",
    "same": 1,
-   "tex": "d_{\\mathit{euclidean}}(a,b) = \\sqrt{(a_i - b_i)^2 + (a_j - b_j)^2}"
+   "tex": "d_{euclidean}(a,b)=\\sqrt{\\left(a_i-b_i\\right)^2+\\left(a_j-b_j\\right)^2}"
   },
   {
    "n": 4,
@@ -132,7 +132,7 @@
    },
    "gen": "w2-bright",
    "same": null,
-   "tex": "\\bar{L}_{\\mathit{arith}} = \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} L_{i,j}"
+   "tex": "\\bar{L}_{arith}=\\frac{1}{MN}\\sum\\limits_{i=1}^{M}\\sum\\limits_{j=1}^{N}L_{i,j}"
   },
   {
    "n": 5,
@@ -180,7 +180,7 @@
    },
    "gen": "w2-bright",
    "same": null,
-   "tex": "\\bar{L}_{\\mathit{harm}} = (MN) \\Big/ \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\frac{1}{L_{i,j}}"
+   "tex": "\\bar{L}_{harm}=(MN) /\\sum\\limits_{i=1}^{M}\\sum\\limits_{j=1}^{N}\\frac{1}{L_{i,j}}"
   },
   {
    "n": 6,
@@ -228,7 +228,7 @@
    },
    "gen": "w2-bright",
    "same": null,
-   "tex": "\\bar{L}_{\\mathit{geom}} = \\left( \\prod_{i=1}^{M}\\prod_{j=1}^{N} L_{i,j} \\right)^{\\frac{1}{MN}} = \\exp\\left( \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\ln L_{i,j} \\right)"
+   "tex": "\\bar{L}_{geom}=\\left(\\prod\\limits_{i=1}^{M}\\prod\\limits_{j=1}^{N}L_{i,j}\\right)^{\\frac{1}{MN}}=\\exp\\Bigg(\\frac{1}{MN}\\sum\\limits_{i=1}^M\\sum\\limits_{j=1}^N \\ln{(L_{i,j})} \\Bigg)"
   },
   {
    "n": 7,
@@ -286,7 +286,7 @@
    },
    "gen": "w2-contrast",
    "same": null,
-   "tex": "C_{\\mathit{range}}(L) = L_{\\mathit{max}} - L_{\\mathit{min}}"
+   "tex": "C_{range}(L)=L_{\\max}-L_{\\min}"
   },
   {
    "n": 8,
@@ -344,7 +344,7 @@
    },
    "gen": "w2-contrast",
    "same": 7,
-   "tex": "C_{\\mathit{normRange}}(L) = \\frac{L_{\\mathit{max}} - L_{\\mathit{min}}}{2^{b} - 1}"
+   "tex": "C_{normRange}(L)=\\frac{L_{\\max}-L_{\\min}}{(2^b)-1}"
   },
   {
    "n": 9,
@@ -402,7 +402,7 @@
    },
    "gen": "w2-contrast",
    "same": 7,
-   "tex": "C_{\\mathit{mich}}(L) = \\frac{L_{\\mathit{max}} - L_{\\mathit{min}}}{L_{\\mathit{max}} + L_{\\mathit{min}}}"
+   "tex": "C_{mich}(L)=\\frac{L_{\\max}-L_{\\min}}{L_{\\max}+L_{\\min}}"
   },
   {
    "n": 10,
@@ -452,7 +452,7 @@
    },
    "gen": "w2-contrast",
    "same": null,
-   "tex": "C_{\\mathit{rms}}(L) = \\sqrt{ \\frac{1}{MN} \\sum_{i=1}^{M}\\sum_{j=1}^{N} \\left( L_{i,j} - \\bar{L} \\right)^2 }"
+   "tex": "C_{rms}(L)=\\sqrt{\\frac{1}{MN}\\sum\\limits^M_{i=1}\\sum\\limits_{j=1}^N(L-\\bar{L})^{2}}"
   },
   {
    "n": 11,

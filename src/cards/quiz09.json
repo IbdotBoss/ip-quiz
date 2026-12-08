@@ -418,7 +418,7 @@
     "The flip does not matter. Turning the whole bank through 180° gives the same eight kernels in a different order, so the largest output is the same."
    ],
    "trap": "Including the centre pixel (181 here) in a sum, or picking the three largest ring pixels when they are not next to each other.",
-   "tex": "C(i,j) = \\max_{z = 1 \\ldots 8} E^{(z)}(i,j)"
+   "tex": "C_{i,j} = \\max_{z=1..8}\\left(E^{z}_{i,j}\\right)"
   },
   {
    "given": [
@@ -1075,7 +1075,7 @@
     "Divide the sum by w² = 9. Round to 2 decimal places."
    ],
    "trap": "Adding the differences before squaring, so negatives cancel. Also dividing by w = 3 instead of w² = 9. Write the answer as 6060.11, with no thousands comma.",
-   "tex": "\\text{MSE}(L,t) = \\frac{1}{w^2} \\sum_{i=1}^{w}\\sum_{j=1}^{w} \\left( L(i,j) - t(i,j) \\right)^2"
+   "tex": "MSE(L,t) = \\frac{1}{w^2}\\sum_{i=1}^{w}\\sum_{j=1}^{w}\\left(L_{i,j}-t_{i,j}\\right)^2"
   }
  ]
 }

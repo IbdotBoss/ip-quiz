@@ -266,7 +266,8 @@
     "Cross off the smallest and the largest of the nine pixels as a pair. Do this four times.",
     "One pixel is left. That pixel is the median, the fifth value of the sorted list, because n = 9 gives position (9+1)/2 = 5."
    ],
-   "trap": "Taking the centre pixel of the window (133 here) without sorting. The median is the middle of the sorted list, not the middle of the window."
+   "trap": "Taking the centre pixel of the window (133 here) without sorting. The median is the middle of the sorted list, not the middle of the window.",
+   "tex": "\\tilde{x}=\\begin{cases}x_\\frac{n+1}{2}& \\text{if }mod(n,2)=1 \\\\ \\frac{1}{2}(x_{\\frac{n}{2}}+x_{\\frac{n}{2}+1}) & \\text{else}\\end{cases}"
   },
   {
    "given": [
@@ -324,7 +325,7 @@
     "Add them and divide by 2. If the result ends in .5, round it up."
    ],
    "trap": "Using the median or the mean of all nine. Midpoint uses only two pixels, the min and the max. Also 109.5 becomes 110, not 109.",
-   "tex": "\\text{midpoint}(w) = \\left\\lfloor \\frac{\\max(w) + \\min(w)}{2} \\right\\rceil"
+   "tex": "midpoint(w)=\\big\\lfloor\\frac{max(w)+min(w)}{2}\\big\\rceil"
   },
   {
    "given": [],

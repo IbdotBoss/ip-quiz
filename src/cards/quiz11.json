@@ -118,10 +118,11 @@
     "frequency"
    ],
    "pics": [
-    "q11-videos"
+    "q11-videos",
+    "q11-videosEnd"
    ],
    "varies": "The order of the videos may change.",
-   "check": "",
+   "check": "Compare the two stills. A has changed its angle. B looks the same, because only the position of the stripes moved. C has gone from faint to strong. D has gone from wide stripes to thin ones.",
    "example": null,
    "gen": null,
    "same": null,
@@ -130,13 +131,13 @@
    "q": "State which signal property is being manipulated in the following 2D sinusoidal signals:\n\nThe question shows four short videos of striped patterns, A to D.",
    "ans": "A: orientation. B: phase. C: amplitude. D: frequency.",
    "method": [
-    "Play each video and watch what the stripes do.",
-    "The stripes turn like a clock hand. That is orientation.",
-    "The stripes slide sideways and keep their width and angle. That is phase.",
-    "The stripes fade towards flat grey or grow stronger and stay where they are. That is amplitude.",
-    "The stripes get thinner and more numerous, or wider and fewer. That is frequency."
+    "Play each video and watch what the stripes do. Each video changes one property and keeps the other three fixed.",
+    "Video A: the stripes turn, from upright to sloping to nearly flat and back. Their width and strength stay the same. That is orientation.",
+    "Video B: the stripes stay upright and slide sideways. Their number, width and strength stay the same. That is phase.",
+    "Video C: the stripes start faint on a grey ground and grow into full black and white. They do not move. That is amplitude.",
+    "Video D: the picture starts with about two wide stripes and ends with many thin ones. That is frequency."
    ],
-   "trap": "Judging from the first frame. The property is the thing that changes while the video plays, so a still picture does not give the answer. Mixing up phase and frequency is the other common slip: in phase the number of stripes stays the same."
+   "trap": "Judging from one still frame. The property is the thing that changes while the video plays. Mixing up phase and frequency is the other common slip. In phase the number of stripes stays the same."
   },
   {
    "given": [],

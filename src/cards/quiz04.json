@@ -170,7 +170,7 @@
    },
    "gen": "w4-stretchparts",
    "same": null,
-   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
+   "tex": "L_{stretched}=\\bigg\\lceil(L-L_{min})\\times\\bigg(\\frac{t}{Lmax-Lmin}\\bigg)\\bigg\\rfloor"
   },
   {
    "n": 6,
@@ -230,12 +230,12 @@
    },
    "gen": "w4-stretchparts",
    "same": null,
-   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
+   "tex": "L_{stretched}=\\bigg\\lceil(L-L_{min})\\times\\bigg(\\frac{t}{Lmax-Lmin}\\bigg)\\bigg\\rfloor"
   },
   {
    "n": 7,
    "kind": "Fill in the Blank",
-   "q": "Prior to histogram stretch, an 8-bit greyscale image matrix has Lmin = 32, Lmax = 116 and has 38 unique (different) shades of grey. Following histogram stretch where t = 255, the new Lmin would be ___, the new Lmax would be ___ and the number of unique shades of grey will be ___. Formula: Lstretched = ⌈(L − Lmin) × (t ÷ (Lmax − Lmin))⌋",
+   "q": "Prior to histogram stretch, an 8-bit greyscale image matrix has Lmin = 32, Lmax = 116 and has 38 unique (different) shades of grey. Following histogram stretch where t = 255, the new Lmin would be ___, the new Lmax would be ___ and the number of unique shades of grey will be ___.",
    "given": [],
    "opts": [],
    "ans": "New Lmin = 0. New Lmax = 255. Number of unique shades of grey = 38.",
@@ -258,12 +258,13 @@
    },
    "gen": "w4-stretchparts",
    "same": null,
-   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor",
+   "texOwn": true
   },
   {
    "n": 8,
    "kind": "Fill in the Blank",
-   "q": "Below is a low-contrast 8-bit greyscale image matrix. Enter the new values for each of the original grey levels after histogram stretch has been applied, such that b = 0 and t = 255. Original grey levels: 10, 14, 15, 60, 92, 120, 134, 140. Formula: Lstretched = ⌈(L − Lmin) × (t ÷ (Lmax − Lmin))⌋",
+   "q": "Below is a low-contrast 8-bit greyscale image matrix. Enter the new values for each of the original grey levels after histogram stretch has been applied, such that b = 0 and t = 255. Original grey levels: 10, 14, 15, 60, 92, 120, 134, 140.",
    "given": [
     {
      "cap": "L",
@@ -314,7 +315,8 @@
    },
    "gen": "w4-stretchmap",
    "same": null,
-   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor"
+   "tex": "L_{\\mathit{stretched}} = \\left\\lceil (L - L_{\\mathit{min}}) \\times \\frac{t}{L_{\\mathit{max}} - L_{\\mathit{min}}} \\right\\rfloor",
+   "texOwn": true
   },
   {
    "n": 9,
@@ -376,7 +378,7 @@
    },
    "gen": "w4-alpha",
    "same": null,
-   "tex": "\\text{pixel at percentile } p = L_{\\mathit{sorted}}\\left( \\left\\lceil p\\,(M \\times N + 1) \\right\\rfloor \\right)"
+   "tex": "pixel\\ at\\ percentile\\ p=L_{sorted}\\bigg(\\bigg\\lceil p(M\\times N+1)\\bigg\\rfloor\\bigg)"
   },
   {
    "n": 10,
@@ -424,7 +426,7 @@
    },
    "gen": "w4-cumbars",
    "same": null,
-   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
+   "tex": "L_{equalised}(i,j)=\\bigg\\lceil\\frac{H_{cumul}(L_{i,j})-H_{cumul}(L_{min})}{MN-H_{cumul}(L_{min})}t\\bigg\\rfloor"
   },
   {
    "n": 11,
@@ -450,7 +452,7 @@
    },
    "gen": "w4-cumbars",
    "same": null,
-   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
+   "tex": "L_{equalised}(i,j)=\\bigg\\lceil\\frac{H_{cumul}(L_{i,j})-H_{cumul}(L_{min})}{MN-H_{cumul}(L_{min})}t\\bigg\\rfloor"
   },
   {
    "n": 12,
@@ -478,7 +480,7 @@
   {
    "n": 13,
    "kind": "Fill in the Blank",
-   "q": "Below is a low-contrast 8-bit greyscale image matrix. Enter the new values for each of the original grey levels after histogram equalisation has been applied. Assume that t = 255 and b = 0. Original grey levels: 10, 14, 15, 60, 92, 120, 134, 140. Formula: Lequalised(i,j) = ⌈(Hcumul(L(i,j)) − Hcumul(Lmin)) ÷ (MN − Hcumul(Lmin)) × t⌋",
+   "q": "Below is a low-contrast 8-bit greyscale image matrix. Enter the new values for each of the original grey levels after histogram equalisation has been applied. Assume that t = 255 and b = 0. Original grey levels: 10, 14, 15, 60, 92, 120, 134, 140.",
    "given": [
     {
      "cap": "L",
@@ -531,7 +533,8 @@
    },
    "gen": "w4-equalise",
    "same": null,
-   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor"
+   "tex": "L_{\\mathit{equalised}}(i,j) = \\left\\lceil \\frac{H_{\\mathit{cumul}}(L(i,j)) - H_{\\mathit{cumul}}(L_{\\mathit{min}})}{MN - H_{\\mathit{cumul}}(L_{\\mathit{min}})} \\times t \\right\\rfloor",
+   "texOwn": true
   },
   {
    "n": 14,
