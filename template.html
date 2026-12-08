@@ -109,6 +109,17 @@ button.p:hover{background:var(--ink-2)}
 .ansbar .figs{margin:4px 0}
 .mx.wkm td{height:auto;padding:8px 10px;font-size:var(--t-s);min-width:96px}
 .work .scroll{margin:4px 0}
+.mx.sm{display:inline-table;vertical-align:middle;margin:3px 4px;border-width:1.5px}
+.mx.sm td{min-width:28px;height:26px;padding:0 6px;font-size:.92em}
+.trap .mx.sm td{color:var(--ink)}
+.pairs{border-collapse:collapse}
+.pairs th{text-align:left;font-weight:700;padding:3px 16px 3px 0;vertical-align:top}
+.pairs td{padding:3px 0;vertical-align:top}
+.rowt{margin:4px 0}.rowt th{white-space:nowrap;color:var(--ink-2);font-weight:400}
+.oklist{margin:0;padding-left:1.1em}.oklist li{margin:2px 0}
+.opts li.ok{font-weight:700;list-style:none;position:relative}
+.opts li.ok::before{content:"\2713";position:absolute;left:-1.15em;color:var(--right)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ansbar .av{padding:8px 12px;min-width:0;overflow-wrap:break-word;align-self:center}
 
 /* image matrices are tables, kernels are bracketed, as on Canvas */
@@ -401,26 +412,71 @@ const picHTML = (c) => {
 };
 const KERNEL = /^(k|S$|TL$|TR$|BL$|BR$)/;
 const TICKS = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
-const ansbar = (a, mats) => `<div class="ansbar"><span class="tk">${TICKS}</span><span class="av">${mats ? `<span class="figs">${mats.map(([cap, m]) => `<figure>${cap ? `<figcaption>${cap}</figcaption>` : ""}${matHTML(m, "plain")}</figure>`).join("")}</span>` : inl(a)}</span></div>`;
+const NUMCELL = /^[-−]?\d+(\.\d+)?$/, NUM = "[-−]?\\d+(?:\\.\\d+)?";
+const smallMat = rows => `<table class="mx sm"><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+// A matrix written inside a sentence, "1 2 / 3 4" or "1 2, then 3 4", is drawn as a small matrix.
+const GRID_SLASH = new RegExp(`${NUM}(?:,? ${NUM})*(?: \\/ ${NUM}(?:,? ${NUM})*)+`, "g");
+const GRID_THEN = new RegExp(`${NUM}(?: ${NUM})+(?:, then ${NUM}(?: ${NUM})+)+`, "g");
+const rowsOf = (s, sep) => { const m = s.split(sep).map(r => r.trim().split(/,? /)); return m.every(r => r.length === m[0].length && r.length > 1) ? m : null; };
+const txt = s => {
+  const held = [], hold = sep => g => { const m = rowsOf(g, sep); if (!m) return g; held.push(smallMat(m)); return `\u0005${held.length - 1}\u0006`; };
+  const t = String(s).replace(GRID_SLASH, hold(" / ")).replace(GRID_THEN, hold(", then "));
+  return inl(t).replace(/\u0005(\d+)\u0006/g, (_, k) => held[k]);
+};
+const hasGrid = s => /class="mx sm"/.test(txt(s));
 // An answer written as "Row 1: 1, 2. Row 2: 3, 4." or "1 2 / 3 4" is drawn as a matrix.
-const NUMCELL = /^[-−]?\d+(\.\d+)?$/;
 const gridOf = a => {
   let m = [...String(a).matchAll(/Row \d+: ([^.]*)\./g)].map(x => x[1].split(", "));
   if (m.length < 2 || String(a).replace(/Row \d+: [^.]*\.\s*/g, "") !== "") m = /^[^A-Za-z]+( \/ [^A-Za-z]+)+$/.test(a) ? String(a).split(" / ").map(r => r.trim().split(/\s+/)) : null;
   return m && m.every(r => r.length === m[0].length && r.every(c => NUMCELL.test(c))) ? m : null;
 };
+// An answer that is a list of pairs, "A: x. B: y." or "10 becomes 0. 14 becomes 8.", is drawn as a two-column table.
+const SEPS = [": ", " → ", " matches ", " becomes ", " is ", " = "];
+const pairsOf = a => {
+  const parts = String(a || "").replace(/\.$/, "").split(/\. (?=\S)/); if (parts.length < 2) return null;
+  const out = parts.map(p => { const s = SEPS.find(x => p.includes(x)); if (!s) return null; const k = p.indexOf(s); return [p.slice(0, k), p.slice(k + s.length)]; });
+  return out.every(x => x && x[0].length <= 60) ? out : null;
+};
+// The options that are right, worked out from the answer text unless the card lists them.
+const rightOpts = c => {
+  const o = c.opts || [], a = String(c.example ? c.example.answer : c.ans).toLowerCase(); if (!o.length || !/^(Multiple|True)/.test(c.kind || "")) return [];
+  if (c.right === "all") return o;
+  const hit = o.filter(x => a.includes(x.toLowerCase()));
+  return c.kind === "Multiple answer" || hit.length < 2 ? hit : o.filter(x => a.replace(/\.$/, "") === x.toLowerCase());
+};
+const bar = inner => `<div class="ansbar"><span class="tk">${TICKS}</span><span class="av">${inner}</span></div>`;
+const matsHTML = mats => `<span class="figs">${mats.map(([cap, m]) => `<figure>${cap ? `<figcaption>${cap}</figcaption>` : ""}${matHTML(m, "plain")}</figure>`).join("")}</span>`;
+function answerHTML(c) {
+  const ex = c.example, a = String(ex ? ex.answer : c.ans), g = gridOf(a);
+  if (ex && ex.m && (ex.m2 || g || /^See the matrix/.test(a) || hasGrid(a))) {
+    const note = ex.m2 || g ? "" : a.replace(/^See the matrix\.?/, "").replace(GRID_SLASH, "").replace(/^[\s.]+/, "");
+    return bar(matsHTML([[ex.m2 ? "Cross correlation" : "", ex.m]].concat(ex.m2 ? [["Convolution", ex.m2]] : [])) + (note ? `<div class="s">${txt(note)}</div>` : ""));
+  }
+  if (g) return bar(matsHTML([["", g]]));
+  const ok = rightOpts(c);
+  if (c.kind === "Multiple answer" && ok.length > 1) return bar(`<ul class="oklist">${ok.map(o => `<li>${inl(o)}</li>`).join("")}</ul>`);
+  const pr = pairsOf(c.ans);
+  if (pr) return bar(`<table class="pairs"><tbody>${pr.map(([k, v]) => `<tr><th>${txt(k)}</th><td>${txt(v)}</td></tr>`).join("")}</tbody></table>`);
+  return bar(txt(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(a) ? a.replace(/,/g, "") : a));
+}
 // Working written one line per row, one sum per pixel, is drawn as a matrix of sums.
 const workGrid = (lines, cols) => {
   const rows = lines.map(l => (l.match(/^Row \d+: (.*?)\.?$/) || [])[1]).map(r => r && r.split(", "));
   return rows.length > 1 && rows.every(r => r && r.length === cols) ? `<div class="scroll"><table class="mx wkm"><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : null;
 };
-function exampleHTML(ex) {
-  const g = gridOf(ex.answer), inBar = ex.m && (ex.m2 || g || /^See the matrix/.test(ex.answer));
-  const mats = inBar ? [[ex.m2 ? "Cross correlation" : "", ex.m]].concat(ex.m2 ? [["Convolution", ex.m2]] : []) : !ex.m && g ? [["", g]] : null;
+// Other working that goes row by row is set as a table with the row name in the first column.
+const workLines = lines => {
+  let out = "", run = [];
+  const flush = () => { if (run.length > 1) out += `<table class="pairs rowt"><tbody>${run.map(([k, v]) => `<tr><th>${k}</th><td>${txt(v)}</td></tr>`).join("")}</tbody></table>`; else if (run.length) out += workLine(run[0].join(": ")); run = []; };
+  lines.forEach(l => { const m = l.match(/^(Row \d+): (.*)$/); if (m) run.push([m[1], m[2]]); else { flush(); out += workLine(l); } });
+  flush(); return out;
+};
+function exampleHTML(c) {
+  const ex = c.example, a = String(ex.answer), g = gridOf(a), inBar = ex.m && (ex.m2 || g || /^See the matrix/.test(a) || hasGrid(a));
   const cols = (ex.m || g || [[]])[0].length, wg = cols ? workGrid(ex.working || [], cols) : null;
-  return `<div class="work">${wg || (ex.working || []).map(workLine).join("")}</div>${ex.m && !inBar ? figs([{ cap: "", m: ex.m }]) : ""}${ansbar(ex.answer, mats)}`;
+  return `<div class="work">${wg || workLines(ex.working || [])}</div>${ex.m && !inBar ? figs([{ cap: ex.mcap || "Result", m: ex.m }]) : ""}${answerHTML(c)}`;
 }
-const workLine = l => /=/.test(l) && !(l.replace(/(max|min|round|arctan|sqrt|mean|log|floor|ceil)/g, "").match(/[A-Za-z]{3,}/)) ? `<div class="m">${mathHTML(l)}</div>` : `<div>${inl(l)}</div>`;
+const workLine = l => /=/.test(l) && !(l.replace(/\b(max|min|round|arctan|sqrt|mean|log|floor|ceil)\b/g, "").match(/[A-Za-z]{3,}/)) ? `<div class="m">${mathHTML(l)}</div>` : `<div>${txt(l)}</div>`;
 function cardHTML(w, c) {
   const ex = c.example;
   const f = c.q.match(/^([\s\S]*?)\s*(Formulas?:)\s*([\s\S]*)$/), qt = f ? f[1] : c.q;
@@ -432,16 +488,16 @@ function cardHTML(w, c) {
 ${figs((c.given || []).filter(g => g.m && g.m.length).map(g => ({ ...g, kind: KERNEL.test(g.cap || "") ? "k" : "plain" })))}
 ${picHTML(c)}
 ${f ? `<p>${f[2]}</p>` + (c.texHtml ? `<div class="fm tex scroll">${c.texHtml}</div>` : `<p class="fm m">${mathHTML(f[3])}</p>`) : ""}
-${c.opts && c.opts.length ? `<ul class="opts">${c.opts.map(o => `<li>${inl(o)}</li>`).join("")}</ul>` : ""}
+${c.opts && c.opts.length ? `<ul class="opts">${c.opts.map(o => `<li${rightOpts(c).includes(o) ? ' class="ok"' : ""}>${inl(o)}${rightOpts(c).includes(o) ? `<span class="vh"> (right answer)</span>` : ""}</li>`).join("")}</ul>` : ""}
 ${c.varies ? `<p class="s">What changes: ${esc(c.varies)}</p>` : ""}
 </div>
 <div class="do">
 ${c.same ? `<p class="s">Same method as <a href="#/q/${w}/${c.same}">Question ${c.same}</a>.</p>` : ""}
-${!ex ? sec("Answer", c.ans ? ansbar(c.ans) : "") : ""}
-${sec("Method", c.method && c.method.length ? (c.method.length === 1 ? `<p>${inl(c.method[0])}</p>` : `<ol>${c.method.map(m => `<li>${inl(m)}</li>`).join("")}</ol>`) : "")}
-${sec("Check", c.check ? `<p>${inl(c.check)}</p>` : "", "check")}
-${sec("Trap", c.trap ? `<div class="trap">${inl(c.trap)}</div>` : "")}
-${ex ? sec("Worked example", exampleHTML(ex)) : ""}
+${!ex ? sec("Answer", c.ans ? answerHTML(c) : "") : ""}
+${sec("Method", c.method && c.method.length ? (c.method.length === 1 ? `<p>${txt(c.method[0])}</p>` : `<ol>${c.method.map(m => `<li>${txt(m)}</li>`).join("")}</ol>`) : "")}
+${sec("Check", c.check ? `<p>${txt(c.check)}</p>` : "", "check")}
+${sec("Trap", c.trap ? `<div class="trap">${txt(c.trap)}</div>` : "")}
+${ex ? sec("Worked example", exampleHTML(c)) : ""}
 ${c.gen && gen(c.gen) ? `<a class="btn" href="#/try/${c.gen}/${w}-${c.n}">${SHUFFLED.includes(c.gen) ? "Try with shuffled letters" : "Try with new numbers"}</a>` : ""}
 </div>
 </article>`;

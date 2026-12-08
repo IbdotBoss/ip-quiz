@@ -198,7 +198,7 @@
     }
    ],
    "opts": [],
-   "ans": "Luminance 0: 3. 1: 5. 2: 3. 3: 2. 4: 2. 5: 5. 6: 4. 7: 1.",
+   "ans": "Grey level 0: 3. Grey level 1: 5. Grey level 2: 3. Grey level 3: 2. Grey level 4: 2. Grey level 5: 5. Grey level 6: 4. Grey level 7: 1.",
    "pics": [],
    "varies": "Questions 6 to 9 all use this matrix. The test may use a different matrix.",
    "method": [
@@ -266,7 +266,7 @@
     }
    ],
    "opts": [],
-   "ans": "Luminance 0: 0.12. 1: 0.20. 2: 0.12. 3: 0.08. 4: 0.08. 5: 0.20. 6: 0.16. 7: 0.04.",
+   "ans": "Grey level 0: 0.12. Grey level 1: 0.20. Grey level 2: 0.12. Grey level 3: 0.08. Grey level 4: 0.08. Grey level 5: 0.20. Grey level 6: 0.16. Grey level 7: 0.04.",
    "pics": [],
    "varies": "Same matrix as Question 6.",
    "method": [
@@ -334,7 +334,7 @@
     }
    ],
    "opts": [],
-   "ans": "Luminance 0: 3. 1: 8. 2: 11. 3: 13. 4: 15. 5: 20. 6: 24. 7: 25.",
+   "ans": "Grey level 0: 3. Grey level 1: 8. Grey level 2: 11. Grey level 3: 13. Grey level 4: 15. Grey level 5: 20. Grey level 6: 24. Grey level 7: 25.",
    "pics": [],
    "varies": "Same matrix as Question 6.",
    "method": [
@@ -401,7 +401,7 @@
     }
    ],
    "opts": [],
-   "ans": "Luminance 0: 0.12. 1: 0.32. 2: 0.44. 3: 0.52. 4: 0.60. 5: 0.80. 6: 0.96. 7: 1.00.",
+   "ans": "Grey level 0: 0.12. Grey level 1: 0.32. Grey level 2: 0.44. Grey level 3: 0.52. Grey level 4: 0.60. Grey level 5: 0.80. Grey level 6: 0.96. Grey level 7: 1.00.",
    "pics": [],
    "varies": "Same matrix as Question 6.",
    "method": [

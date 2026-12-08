@@ -97,7 +97,8 @@
     "Tick an option if it does one of three things: makes the output smaller, invents border pixels (zeros, copies, mirror, wrap), or shrinks the window.",
     "All six options shown here pass that test, so tick every box."
    ],
-   "trap": "Leaving one out because it sounds strange, such as copying from the opposite side. Wrap-around is a real method."
+   "trap": "Leaving one out because it sounds strange, such as copying from the opposite side. Wrap-around is a real method.",
+   "right": "all"
   },
   {
    "given": [

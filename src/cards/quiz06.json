@@ -656,7 +656,7 @@
      "Blocks: top-left 128 62 / 19 46. Top-right 97 234 / 4 2. Bottom-left 87 78 / 65 42. Bottom-right 96 59 / 14 124.",
      "Top-left pixel of each block: 128, 97, 87, 96."
     ],
-    "answer": "128 97 / 87 96 (top-left convention)",
+    "answer": "128 97 / 87 96. This takes the top-left pixel of each block. Any one pixel from each block is accepted.",
     "m": [
      [
       128,
